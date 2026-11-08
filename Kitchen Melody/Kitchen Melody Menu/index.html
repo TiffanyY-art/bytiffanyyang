@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#000;}a{color:#7a2e26;}a:hover{color:#4d1a15;}</style>
+<meta name="ext-resource-dependency" content="assets/kitchen-melody-cover-v2.png" data-resource-id="cover">
+<meta name="ext-resource-dependency" content="assets/kitchen-melody-p2.png" data-resource-id="p2">
+<meta name="ext-resource-dependency" content="assets/kitchen-melody-p3.png" data-resource-id="p3">
+<meta name="ext-resource-dependency" content="assets/kitchen-melody-p4.png" data-resource-id="p4">
+<meta name="ext-resource-dependency" content="assets/kitchen-melody-p6.png" data-resource-id="p6">
+<meta name="ext-resource-dependency" content="assets/kitchen-melody-p7.png" data-resource-id="p7">
+</helmet>
+<template id="__bundler_thumbnail" data-bg-color="#000000"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#000"></rect><rect x="30" y="28" width="40" height="44" fill="#f4efe6"></rect><line x1="50" y1="28" x2="50" y2="72" stroke="#c33b4a" stroke-width="2"></line></svg></template>
+<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;padding:48px 20px;box-sizing:border-box;font-family:'Instrument Serif',serif;color:#2a2622;">
+  <div style="width:min(900px,94vw,calc((100vh - 180px) * 792 / 612));aspect-ratio:792/612;container-type:inline-size;perspective:2600px;">
+    <div style="position:relative;width:100%;height:100%;transform:{{ bookShift }};transition:transform {{ bookDur }}ms cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d;">
+      <sc-for list="{{ leaves }}" as="leaf" hint-placeholder-count="4">
+        <div onClick="{{ leaf.onClick }}" style="position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transform:{{ leaf.transform }};z-index:{{ leaf.z }};transition:transform {{ dur }}ms cubic-bezier(.45,.05,.25,1);cursor:pointer;">
+          <sc-for list="{{ leaf.faces }}" as="face" hint-placeholder-count="2">
+            <div style="position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:{{ face.rot }};background-color:{{ face.bg }};background-image:{{ face.shade }};box-shadow:0 1px 2px rgba(40,30,20,.12),0 10px 30px rgba(40,30,20,.14);overflow:hidden;box-sizing:border-box;">
+              <sc-if value="{{ face.isImg }}">
+                <img src="{{ face.img }}" alt="Kitchen Melody menu page" style="display:block;width:100%;height:100%;object-fit:cover;">
+              </sc-if>
+              <sc-if value="{{ face.isList }}">
+                <div style="height:100%;display:flex;flex-direction:column;gap:2.6cqw;padding:5cqw 4.4cqw 4cqw;box-sizing:border-box;">
+                  <div style="display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid #2a262233;padding-bottom:1.2cqw;">
+                    <div style="font-size:4.2cqw;line-height:1;">{{ face.title }}</div>
+                    <div style="font-family:'IBM Plex Mono',monospace;font-size:1.1cqw;color:#7a2e26;letter-spacing:.1em;">{{ face.num }}</div>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:2cqw;">
+                    <sc-for list="{{ face.items }}" as="it" hint-placeholder-count="4">
+                      <div style="display:grid;grid-template-columns:1fr auto;column-gap:2cqw;row-gap:.3cqw;">
+                        <div style="font-size:2.05cqw;line-height:1.15;">{{ it.n }}</div>
+                        <div style="font-family:'IBM Plex Mono',monospace;font-size:1.35cqw;padding-top:.3cqw;">{{ it.p }}</div>
+                        <div style="font-family:'IBM Plex Mono',monospace;font-size:1.05cqw;line-height:1.5;color:#2a2622a6;grid-column:1 / 2;text-wrap:pretty;">{{ it.d }}</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <div style="margin-top:auto;font-family:'IBM Plex Mono',monospace;font-size:1cqw;color:#2a262288;text-align:{{ face.align }};">{{ face.folio }}</div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ face.isBack }}">
+                <div style="height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:1.4cqw;padding:6cqw 4.4cqw;box-sizing:border-box;color:#f1ebe1;">
+                  <div style="font-size:3.4cqw;line-height:1;">Halde</div>
+                  <div style="font-family:'IBM Plex Mono',monospace;font-size:1.1cqw;line-height:1.8;opacity:.85;">4120 Butler St<br>Pittsburgh, PA 15201<br><br>Tue–Thu 5–10pm<br>Fri–Sat 5–11pm<br>Closed Sun &amp; Mon</div>
+                  <div style="font-family:'IBM Plex Mono',monospace;font-size:.95cqw;opacity:.6;margin-top:2cqw;">Please tell your server about any allergies.</div>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;autoplay&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;flipDuration&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:900,&quot;min&quot;:300,&quot;max&quot;:2000,&quot;step&quot;:50,&quot;unit&quot;:&quot;ms&quot;,&quot;tsType&quot;:&quot;number&quot;},&quot;holdTime&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1800,&quot;min&quot;:300,&quot;max&quot;:5000,&quot;step&quot;:100,&quot;unit&quot;:&quot;ms&quot;,&quot;tsType&quot;:&quot;number&quot;},&quot;startOpen&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
+const R = (id, p) => (window.__resources && window.__resources[id]) || p;
+const PAGES = [
+  { type: 'img', img: R('cover', 'assets/kitchen-melody-cover-v2.png') },
+  { type: 'img', img: R('p2', 'assets/kitchen-melody-p2.png') },
+  { type: 'img', img: R('p3', 'assets/kitchen-melody-p3.png') },
+  { type: 'img', img: R('p4', 'assets/kitchen-melody-p4.png') },
+  { type: 'img', img: 'assets/kitchen-melody-p5.png' },
+  { type: 'img', img: R('p6', 'assets/kitchen-melody-p6.png') },
+  { type: 'img', img: R('p7', 'assets/kitchen-melody-p7.png') },
+  { type: 'img', img: 'assets/kitchen-melody-p8.png' },
+];
+const PAPER = '#f4efe6', INK = '#3b1f1b';
+
+class Component extends DCLogic {
+  state = { cur: this.props.startOpen ? 1 : 0, moving: -1 };
+  componentDidMount() {
+    this.onKey = e => { if (e.key === 'ArrowRight') this.go(1); if (e.key === 'ArrowLeft') this.go(-1); };
+    window.addEventListener('keydown', this.onKey);
+    if (this.props.autoplay !== false) this.tick();
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this.onKey); clearTimeout(this.t); clearTimeout(this.auto); }
+  componentDidUpdate() { if (!this.auto && this.props.autoplay !== false) this.tick(); }
+  tick() {
+    clearTimeout(this.auto);
+    const n = PAGES.length / 2, { cur } = this.state;
+    const hold = this.props.holdTime ?? 1800;
+    const wait = (cur === 0 || cur === n) ? hold * 1.4 : hold;
+    const extra = this.state.moving >= 0 ? this.dur() : 0;
+    this.auto = setTimeout(() => {
+      if (this.state.cur === n) { this.restart(); return; }
+      this.go(1); this.auto = null; this.tick();
+    }, wait + extra);
+  }
+  restart() {
+    this.setState({ cur: 0, moving: -1, instant: true });
+    this.auto = setTimeout(() => { this.setState({ instant: false }); this.auto = null; this.tick(); }, 60);
+  }
+  go(d) {
+    const n = PAGES.length / 2, cur = this.state.cur + d;
+    if (cur < 0 || cur > n) return;
+    clearTimeout(this.t);
+    this.setState({ cur, moving: d > 0 ? cur - 1 : cur });
+    this.t = setTimeout(() => this.setState({ moving: -1 }), this.dur());
+  }
+  dur() { return this.props.flipDuration ?? 1800; }
+  face(p, idx, isBack) {
+    const dark = p.type === 'back';
+    const spine = isBack
+      ? 'linear-gradient(to left, rgba(60,40,20,.16), rgba(60,40,20,0) 9%)'
+      : 'linear-gradient(to right, rgba(60,40,20,.16), rgba(60,40,20,0) 9%)';
+    return {
+      isImg: p.type === 'img', img: p.img, isBack: p.type === 'back', isList: !p.type,
+      title: p.title, items: p.items, num: String(idx).padStart(2, '0'),
+      folio: '— ' + idx + ' —', align: 'center',
+      rot: isBack ? 'rotateY(180deg)' : 'none',
+      bg: dark ? INK : PAPER,
+      shade: dark || p.type === 'img' ? 'none' : spine,
+    };
+  }
+  renderVals() {
+    const { cur, moving } = this.state, n = PAGES.length / 2;
+    const leaves = Array.from({ length: n }, (_, i) => {
+      const flipped = i < cur;
+      return {
+        transform: flipped ? 'rotateY(-180deg)' : 'rotateY(0deg)',
+        z: i === moving ? 100 : flipped ? i + 1 : n - i,
+        faces: [this.face(PAGES[2 * i], 2 * i, false), this.face(PAGES[2 * i + 1], 2 * i + 1, true)],
+        onClick: () => this.go(flipped ? -1 : 1),
+      };
+    });
+    const label = cur === 0 ? 'Cover' : cur === n ? 'Back' : `${2 * cur - 1}–${2 * cur} / ${PAGES.length - 2}`;
+    return {
+      leaves, dur: this.state.instant || this.state.snapLeaves ? 0 : this.dur(), label,
+      bookDur: this.state.instant ? 0 : this.state.spinning ? Math.round(this.dur() * 0.6) : this.dur(),
+      bookShift: 'rotateY(' + (this.state.spin || 0) + 'deg) ' + (cur === 0 ? 'translateX(-25%)' : cur === n ? 'translateX(25%)' : 'translateX(0)'),
+      atStart: cur === 0, atEnd: cur === n,
+      prev: () => this.go(-1), next: () => this.go(1),
+    };
+  }
+}
+</script>
+</body>
+</html>

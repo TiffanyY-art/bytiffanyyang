@@ -1,0 +1,13 @@
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editor / tool folders
+.vscode/
+.idea/
+.claude/
+
+# OneDrive temporary files
+~$*
+*.tmp

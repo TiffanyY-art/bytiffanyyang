@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>html,body{background:#FFFFFF !important}body{margin:0;font-family:Archivo,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}a{color:#E0AE45}a:hover{color:#f3cf7e}*{box-sizing:border-box}.nosb::-webkit-scrollbar{display:none}</style>
+</helmet>
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 16px;">
+<div style="position:relative;width:430px;height:932px;flex:none;border-radius:56px;overflow:hidden;background:#120708;box-shadow:0 0 0 11px #1d1a1a,0 0 0 12px #3a3636;">
+<div style="position:absolute;top:0;left:0;right:0;height:54px;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:8px 34px 0 40px;pointer-events:none;font:600 16px Archivo,sans-serif;color:#F2E6D8;background:{{ statusBg }};transition:background .25s;">
+  <span>9:41</span>
+  <div style="position:absolute;left:50%;top:11px;transform:translateX(-50%);width:124px;height:36px;border-radius:20px;background:#000;"></div>
+  <div style="display:flex;gap:6px;align-items:center;"><div style="width:18px;height:11px;border-radius:2px;background:#F2E6D8;"></div><div style="width:26px;height:13px;border-radius:4px;border:1.5px solid rgba(242,230,216,.6);padding:1.5px;"><div style="width:80%;height:100%;border-radius:2px;background:#F2E6D8;"></div></div></div>
+</div>
+<div style="position:absolute;bottom:9px;left:50%;transform:translateX(-50%);width:140px;height:5px;border-radius:3px;background:#F2E6D8;z-index:10;pointer-events:none;"></div>
+<div ref="{{ rootRef }}" onScroll="{{ onRootScroll }}" class="nosb" style="position:absolute;inset:0;overflow-y:{{ rootOverflow }};scrollbar-width:none;background:#6E1220;color:#F2E6D8;">
+
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <div style="position:relative;height:100%;min-height:932px;background:#120708;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:url(assets/hero-photo.png) top center/cover no-repeat;opacity:{{ heroOp }};transform:{{ heroScale }};transition:opacity 1.4s ease,transform 1.1s cubic-bezier(.34,1.45,.55,1);"></div>
+    <h1 style="position:absolute;left:33px;top:166px;margin:0;display:flex;flex-direction:column;font:700 50px/58px Archivo,sans-serif;color:#E0AE45;-webkit-text-stroke:1.5px #000;paint-order:stroke fill;letter-spacing:-.5px;text-transform:uppercase;">
+      <span style="opacity:{{ heroOp }};transform:{{ popT }};transition:opacity .6s ease .9s,transform .7s cubic-bezier(.3,1.4,.5,1) .9s;">Oscar</span>
+      <span style="opacity:{{ heroOp }};transform:{{ popT }};transition:opacity .6s ease 1.05s,transform .7s cubic-bezier(.3,1.4,.5,1) 1.05s;">Nominated</span>
+      <span style="opacity:{{ heroOp }};transform:{{ popT }};transition:opacity .6s ease 1.2s,transform .7s cubic-bezier(.3,1.4,.5,1) 1.2s;">Short Films</span>
+    </h1>
+    <p style="position:absolute;left:34px;top:368px;margin:0;font:400 12px Archivo,sans-serif;color:#F2E6D8;opacity:{{ heroOp }};transform:{{ popT }};transition:opacity .6s ease 1.4s,transform .7s cubic-bezier(.3,1.4,.5,1) 1.4s;">February 20-26, 2026</p>
+    <p style="position:absolute;left:24px;bottom:100px;width:280px;margin:0;padding:14px 18px;font:400 12px/1.45 Archivo,sans-serif;color:#F2E6D8;opacity:{{ heroOp }};transform:{{ popT }};transition:opacity .6s ease 1.6s,transform .7s cubic-bezier(.3,1.4,.5,1) 1.6s;">Dominate your Oscar pools by catching all the nominated short films!<br>See them by catergory or buy a week pass and see the best short films of the year</p>
+    <button onClick="{{ explore }}" style="opacity:{{ heroOp }};transform:{{ exploreX }};transition:opacity .6s ease 1.8s,transform .7s cubic-bezier(.3,1.4,.5,1) 1.8s,color .2s;position:absolute;left:36px;right:36px;bottom:30px;height:52px;padding:0;display:flex;align-items:center;justify-content:center;border:0;border-radius:999px;overflow:hidden;background:url(assets/frost-light.png) center/cover;backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);color:#E0AE45;font:500 15px Archivo,sans-serif;cursor:pointer;" style-hover="color:#f3cf7e;">Explore</button>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isExplore }}" hint-placeholder-val="{{ false }}">
+  <nav ref="{{ navRef }}" style="opacity:{{ exOp }};transform:{{ navY }};transition:opacity .6s ease .1s,transform .7s cubic-bezier(.2,.8,.2,1) .1s;position:absolute;left:36px;right:36px;bottom:30px;z-index:9;display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;overflow:hidden;background:url(assets/frost-light.png) center/cover;backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 10px 30px rgba(0,0,0,.25);">
+    <button onClick="{{ goHome }}" aria-label="Back to home" style="width:44px;flex:none;border-radius:50%;height:44px;border:0;background:transparent;color:#E0AE45;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13H7"></path><path d="M14 5L6 13L14 21"></path></svg></button>
+    <div style="position:relative;flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;">
+      <div style="position:absolute;top:0;bottom:0;left:0;width:calc((100% - 8px) / 3);background:{{ pillBg }};border-radius:999px;transform:{{ pillX }};opacity:{{ pillOp }};transition:transform .45s cubic-bezier(.3,1.3,.5,1),opacity .2s,background .4s;"></div>
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+        <button onClick="{{ t.go }}" style="position:relative;height:44px;border:0;cursor:pointer;font:600 13px Archivo,sans-serif;letter-spacing:.2px;background:transparent;color:{{ t.fg }};transition:color .3s;">{{ t.label }}</button>
+      </sc-for>
+    </div>
+    <div style="display:none;position:absolute;left:0;top:-1px;height:2px;width:100%;background:#E0AE45;transform-origin:left;transform:{{ progressX }};transition:transform .5s cubic-bezier(.2,.8,.2,1);"></div>
+  </nav>
+
+  <div style="opacity:{{ exOp }};transform:{{ bodyY }};transition:opacity .8s ease .25s,transform 1s cubic-bezier(.2,.8,.2,1) .25s;">
+  <sc-for list="{{ cats }}" as="c" hint-placeholder-count="1">
+    <div style="display:{{ c.display }};">
+    <section id="{{ c.id }}" style="min-height:932px;padding:66px 0 110px;background:{{ c.bg }};">
+      <h2 data-reveal="{{ c.id }}-h" style="margin:0;height:113px;padding:0 32px;font:600 54px/1.05 Archivo,sans-serif;color:{{ c.head }};letter-spacing:-.5px;display:flex;flex-direction:column;">
+        <span style="opacity:{{ c.hOp }};transform:{{ c.t1X }};transition:transform 1.6s cubic-bezier(.2,.8,.2,1),opacity 2s;">{{ c.t1 }}</span>
+        <span style="align-self:flex-end;opacity:{{ c.hOp }};transform:{{ c.t2X }};transition:transform 1.6s cubic-bezier(.2,.8,.2,1) .2s,opacity 2s .2s;">{{ c.t2 }}</span>
+      </h2>
+      <p data-reveal="{{ c.id }}-p" style="margin:12px 0 0 32px;height:12px;line-height:12px;font:400 11px Archivo,sans-serif;color:{{ c.ink }};opacity:{{ c.pOp }};transform:{{ c.upY }};transition:opacity 1.8s .3s,transform 1.5s cubic-bezier(.2,.8,.2,1) .3s;">{{ c.runtime }}</p>
+      <p style="opacity:{{ c.pOp }};transform:{{ c.upY }};transition:transform 1.5s cubic-bezier(.2,.8,.2,1) .45s,opacity 1.8s .45s;margin:8px 32px 0 auto;width:200px;min-height:78px;font:400 11px/1.4 Archivo,sans-serif;color:{{ c.ink }};text-wrap:pretty;">{{ c.desc }}</p>
+      <a href="#" style="display:inline-flex;align-items:center;height:32px;margin:14px 0 0 32px;padding:0 16px;border-radius:999px;background:{{ c.head }};color:{{ c.btnInk }};font:600 12px Archivo,sans-serif;letter-spacing:.2px;text-decoration:none;opacity:{{ c.pOp }};transition:opacity 1.8s .6s,background .2s;" style-hover="background:#f3cf7e;">Get tickets</a>
+      <div data-reveal="{{ c.id }}-c" style="position:relative;margin-top:10px;opacity:{{ c.cOp }};transform:{{ c.cardY }};transition:transform .9s cubic-bezier(.34,1.45,.55,1) .35s,opacity 1.2s .35s;">
+        <div ref="{{ c.ref }}" onScroll="{{ c.onScroll }}" onPointerDown="{{ c.onDown }}" onPointerMove="{{ c.onMove }}" onPointerUp="{{ c.onUp }}" onPointerLeave="{{ c.onUp }}" class="nosb" style="margin-left:16px;width:398px;display:flex;gap:12px;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;scrollbar-width:none;">
+          <sc-for list="{{ c.films }}" as="f" hint-placeholder-count="5">
+            <div style="flex:none;width:398px;height:465px;scroll-snap-align:start;padding:16px 16px 20px;transform:{{ f.tf }};opacity:{{ f.op }};transform-origin:50% 100%;will-change:transform;background:{{ c.frame }};backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;">
+              <div style="width:100%;height:327px;border-radius:10px;background:repeating-linear-gradient(135deg,#2a2223 0 10px,#231c1d 10px 20px);background-image:{{ f.bg }};background-size:cover;background-position:{{ f.pos }};display:flex;align-items:flex-end;padding:10px;">
+                <sc-if value="{{ f.noImg }}" hint-placeholder-val="{{ false }}"><span style="font:400 10px ui-monospace,Menlo,monospace;color:#9c8b80;">film still</span></sc-if>
+              </div>
+              <span style="margin-top:16px;max-height:62px;overflow:hidden;font-family:Archivo,sans-serif;font-weight:600;line-height:1.2;font-size:{{ f.tSize }};color:{{ c.text }};">{{ f.title }}</span>
+              <span style="margin-top:4px;font:400 14px Archivo,sans-serif;color:{{ c.text }};">By {{ f.dir }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center;margin:14px 0 0 16px;width:398px;">
+        <sc-for list="{{ c.dots }}" as="d" hint-placeholder-count="5">
+          <button onClick="{{ d.go }}" aria-label="Go to film" style="width:6px;height:6px;padding:0;border:0;border-radius:50%;background:#F2E6D8;opacity:{{ d.op }};cursor:pointer;transition:opacity .2s;"></button>
+        </sc-for>
+      </div>
+    </section>
+    </div>
+  </sc-for>
+  </div>
+  </sc-if>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;autoplay&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+const CATS = [
+  { id: 'documentary', bg: '#8a1018 url(assets/red-bg.png) center/cover no-repeat', head: '#E0AE45', ink: '#F2E6D8', t1: 'Documen', t2: 'tary', runtime: 'Run Time: 187 min',
+    desc: 'Filmmakers in this category tell fantastic and true stories that will change your worldview in documentaries that are under 40 minutes',
+    frame: 'url(assets/frost-anim.png) center/cover', text: '#FFF4EA',
+    films: [['All The Empty Rooms', 'Joshua Seftel', 'assets/doc.png'], ['Armed Only With A Camera: The Life And Death Of Brent Renaud', 'Craig Renaud and Brent Renaud', 'assets/doc2.png'], ['Children No More: "Were And Are Gone"', 'Hilla Medaliaw', 'assets/doc3.png'], ['The Devil Is Busy', 'Christalyn Hampton and Greta Ganbhir', 'assets/doc4.png'], ['Perfectly A Strangeness', 'Alison McAlpine', 'assets/doc5.png']] },
+  { id: 'animation', bg: '#D9A42E url(assets/yellow-bg3.png) center/cover no-repeat', head: '#1a0508', ink: '#FFFFFF', t1: 'Anima', t2: 'tion', runtime: 'Run Time: 92 min. Rating: R',
+    desc: "Don't miss the best short animated films of the year. This category always packs a punch with short films that can be anything from adorable and sweet to dark and harrowing",
+    frame: 'url(assets/frost-anim.png) center/cover', text: '#FFFFFF',
+    films: [['Butterfly', 'Florence Miailhe', 'assets/anim.png'], ['Eiru', 'Giovanna Ferrari', 'assets/anim2.png'], ['Forevergreen', 'Nathan Engelhardt and Jeremy Spears', 'assets/anim3.png', '50% 80%'], ['The Girl Who Cried Pearls', 'Chris Lavis and Maciek Szczerbowski', 'assets/anim4.png'], ['Retirement Plans', 'John Kelly', 'assets/anim5.png'], ['The Three Sisters', 'Konstantin Bronzil', 'assets/anim6.png']] },
+  { id: 'live-action', bg: '#0a0808 url(assets/black-bg2.png) center/cover no-repeat', head: '#D6222E', ink: '#F2E6D8', t1: 'Live', t2: 'Action', runtime: 'Run Time: 129 min',
+    desc: 'Turns out you can condense a lot of drama into films that are under 40 minutes',
+    frame: 'url(assets/frost-light.png) center/cover', text: '#FFF4EA',
+    films: [["Butcher's Stain", 'Meyer Levinson-Blount', 'assets/live.png'], ['A Friend Of Dorothy', 'Lee Knight', 'assets/live2.png'], ["Jane Austen's Period Drama", 'Steve Pinder and Julia Aks', 'assets/live3.png'], ['The Singers', 'Sam A. Davis', 'assets/live4.png'], ['Two People Exchanging Saliva', 'Natalie Musteata and Alexandre Singh', 'assets/live5.png']] },
+];
+const PILL = [['#9E1420', '#FFF4EA'], ['#F2C24A', '#1a0508'], ['#0d0b0b', '#FFF4EA']];
+class Component extends DCLogic {
+  state = { slides: [0, 0, 0], active: 0, stuck: true, screen: 'home', seen: [false, false, false], progress: 0, scrollY: 0, exIn: false, sx: [0, 0, 0] };
+  componentDidMount() { setTimeout(() => this.setState({ homeIn: true }), 60); if (this.props.autoplay ?? true) this.runDemo(); }
+  componentWillUnmount() { (this.demoT || []).forEach(clearTimeout); }
+  runDemo() {
+    const steps = [[3500, () => this.setScreen('explore')], [6000, () => this.go(0, 1)], [8000, () => this.go(0, 2)], [10000, () => this.jump(1)], [12500, () => this.go(1, 1)], [14500, () => this.go(1, 2)], [16500, () => this.jump(2)], [19000, () => this.go(2, 1)], [21000, () => this.go(2, 2)], [23500, () => this.setScreen('home')], [28000, () => this.runDemo()]];
+    this.demoT = steps.map(([t, f]) => setTimeout(f, t));
+  }
+  setScreen(screen, then) {
+    if (screen === 'explore') { this.setState({ exIn: false }); setTimeout(() => this.setState({ exIn: true }), 60); }
+    if (screen === 'home') { this.setState({ homeIn: false }); setTimeout(() => this.setState({ homeIn: true }), 60); }
+    this.setState({ screen, active: 0, slides: [0, 0, 0], vis: {}, progress: 0, scrollY: 0, sx: [0, 0, 0], detail: null }, () => { const r = this.rootRef.current; if (r) r.scrollTop = 0; requestAnimationFrame(() => { this.onRootScroll(); if (then) then(); }); });
+  }
+  rootRef = React.createRef();
+  navRef = React.createRef();
+  jump(ci) {
+    if (this.state.screen !== 'explore') return this.setScreen('explore', () => this.jump(ci));
+    if (ci === this.state.active && Object.keys(this.state.vis || {}).length) return;
+    this.setState({ active: ci, vis: {}, detail: null }, () => { const r = this.rootRef.current; if (r) r.scrollTop = 0; setTimeout(() => this.onRootScroll(), 60); });
+  }
+  onRootScroll = () => {
+    const r = this.rootRef.current, nav = this.navRef.current; if (!r || !nav) return;
+    const vp = r.getBoundingClientRect(), vis = {};
+    r.querySelectorAll('[data-reveal]').forEach(el => { const b = el.getBoundingClientRect(); vis[el.getAttribute('data-reveal')] = b.height > 0 && b.top < vp.bottom && b.bottom > vp.top; });
+    const max = r.scrollHeight - r.clientHeight;
+    const progress = max > 0 ? Math.min(1, r.scrollTop / max) : 0;
+    this.setState({ vis, progress, scrollY: r.scrollTop });
+  };
+  refs3 = CATS.map(() => React.createRef());
+  go(ci, i) {
+    const n = CATS[ci].films.length; i = (i + n) % n;
+    const t = this.refs3[ci].current; if (t) t.scrollTo({ left: i * (t.clientWidth + 12), behavior: 'smooth' });
+  }
+  renderVals() {
+    const s = this.state, v = k => !!(s.vis && s.vis[k]);
+    return {
+      rootRef: this.rootRef, navRef: this.navRef, onRootScroll: this.onRootScroll,
+      statusBg: 'transparent', pillBg: PILL[Math.max(0, s.active)][0],
+      heroOp: s.homeIn ? 1 : 0, heroScale: s.homeIn ? 'scale(1)' : 'scale(.82)', exploreX: s.homeIn ? 'translateX(0)' : 'translateY(-18px)', popT: s.homeIn ? 'translateY(0) scale(1)' : 'translateY(-18px) scale(.96)',
+      isHome: s.screen === 'home', isExplore: s.screen === 'explore',
+      explore: () => this.setScreen('explore'),
+      goHome: () => this.setScreen('home'),
+      pillX: 'translateX(calc(' + Math.max(0, s.active) + ' * (100% + 4px)))', pillOp: s.active < 0 ? 0 : 1,
+      progressX: 'scaleX(' + ((Math.max(0, s.active) + 1) / 3).toFixed(4) + ')', rootOverflow: s.screen === 'explore' ? 'hidden' : 'auto',
+      tabs: CATS.map((c, i) => ({ label: c.t1 + c.t2.replace(/^A/, ' A'), go: () => this.jump(i), bg: i === s.active ? '#E0AE45' : 'transparent', fg: i === s.active ? PILL[i][1] : '#F2E6D8' })),
+      sprockets: Array.from({ length: 16 }, (_, i) => i),
+      stripX: 'translateX(' + ((s.scrollY * 0.25) % 33).toFixed(1) + 'px)',
+      grainY: (-s.scrollY * 0.12).toFixed(1) + 'px',
+      exOp: s.exIn ? 1 : 0, navY: s.exIn ? 'translateY(0)' : 'translateY(24px)', bodyY: s.exIn ? 'translateY(0)' : 'translateY(-30px)',
+      scrollDown: () => this.jump(0),
+      cats: CATS.map((c, ci) => ({
+        ...c, btnInk: c.id === 'documentary' ? '#1a0508' : '#FFF4EA', ref: this.refs3[ci], display: ci === s.active ? 'block' : 'none',
+        hOp: v(c.id + '-h') ? 1 : 0, pOp: v(c.id + '-p') ? 1 : 0, cOp: v(c.id + '-c') ? 1 : 0,
+        t1X: v(c.id + '-h') ? 'translateY(0)' : 'translateY(-30px)',
+        t2X: v(c.id + '-h') ? 'translateY(0)' : 'translateY(-30px)',
+        upY: v(c.id + '-p') ? 'translateY(0)' : 'translateY(-20px)',
+        cardY: v(c.id + '-c') ? 'scale(1)' : 'scale(.8)',
+        films: c.films.map(([title, dir, img, pos], i) => { const d = Math.max(-1, Math.min(1, i - (s.sx[ci] || 0) / 410)), a = Math.abs(d); return { tf: 'translateY(' + (a * 24).toFixed(1) + 'px) rotate(' + (d * 7).toFixed(2) + 'deg) scale(' + (1 - a * 0.14).toFixed(3) + ')', op: (1 - a * 0.55).toFixed(3), tSize: title.length > 44 ? '21px' : '26px', pos: pos || '50% 25%', title, dir, bg: img ? `url(${img})` : 'repeating-linear-gradient(135deg,#2a2223 0 10px,#231c1d 10px 20px)', noImg: !img }; }),
+        dots: c.films.map((_, i) => ({ op: i === s.slides[ci] ? 1 : 0.45, go: () => this.go(ci, i) })),
+        next: () => this.go(ci, s.slides[ci] + 1),
+        onScroll: (e) => { const t = e.currentTarget, x = t.scrollLeft, i = Math.round(x / (t.clientWidth + 12)); this.setState(p => { const a = [...p.slides], sx = [...p.sx]; a[ci] = i; sx[ci] = x; return { slides: a, sx }; }); },
+        onDown: (e) => { const t = e.currentTarget; this.drag = { ci, x0: e.clientX, s0: t.scrollLeft, t, moved: 0 }; t.style.cursor = 'grabbing'; },
+        onMove: (e) => { const d = this.drag; if (!d || d.ci !== ci) return; d.moved = Math.max(d.moved, Math.abs(e.clientX - d.x0)); d.t.scrollLeft = d.s0 - (e.clientX - d.x0); },
+        onUp: (e) => { const d = this.drag; if (!d || d.ci !== ci) return; this.drag = null; const t = d.t, w = t.clientWidth + 12; const dx = t.scrollLeft - d.s0; let i = Math.round(d.s0 / w) + (Math.abs(dx) > 50 ? Math.sign(dx) : 0); i = Math.max(0, Math.min(CATS[ci].films.length - 1, i)); t.style.cursor = ''; t.scrollTo({ left: i * w, behavior: 'smooth' }); },
+      })),
+    };
+  }
+}
+</script>
+</body>
+</html>

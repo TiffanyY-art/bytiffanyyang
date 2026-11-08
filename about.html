@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About — Tiffany Yang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Work+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #FFFFFF;
+    --navy: #000000;
+    --rust: #C15A2C;
+    --ink: #2B2A28;
+    --ink-muted: rgba(43,42,40,0.55);
+  }
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  body{
+    background: var(--cream);
+    color: #121212;
+    font-family: 'Schibsted Grotesk', Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+  }
+  a{ color: inherit; text-decoration: none; }
+
+  /* ---------- NAV (same pill as the other pages) ---------- */
+  .nav{
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    padding: 34px 40px 0;
+    pointer-events: none;
+  }
+  .nav-inner{
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 999px;
+    padding: 6px;
+    box-shadow: 0 4px 14px rgba(11,16,36,0.3);
+  }
+  .nav a{
+    font-family: 'Work Sans', sans-serif;
+    color: var(--ink);
+    padding: 9px 22px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    transition: color 300ms ease, background 300ms ease;
+  }
+  .nav a:hover{ background: var(--rust); color: #fff; }
+  .nav a.current{ color: var(--rust); }
+  .brand{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px;
+    color: var(--rust);
+  }
+  .brand svg{ width: 28px; height: 28px; }
+
+  /* ---------- PAGE ---------- */
+  main{
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 200px 24px 140px;
+    animation: pageFadeIn 800ms cubic-bezier(.22,.61,.36,1) both;
+  }
+  @keyframes pageFadeIn{
+    from{ opacity: 0; transform: translateY(24px); }
+    to{ opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce){ main{ animation: none; } }
+
+  .about-layout{
+    display: grid;
+    grid-template-columns: minmax(0, 7.6fr) minmax(0, 4.4fr);
+    gap: 64px;
+    align-items: start;
+  }
+  .portrait{
+    /* Same shape as the photo, so the whole Paris shot shows uncropped */
+    aspect-ratio: 4 / 3;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  /* Sunset, picnic and matcha stacked on the left, studio photo tall on the right.
+     Column widths are set so the studio photo ends level with the bottom of the stack. */
+  .about-photos{
+    margin: 44px 0 0 auto;
+    max-width: 460px;
+    display: grid;
+    grid-template-columns: 172fr 272fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .about-photos img{
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+  }
+  .about-photos .ph-sunset{ grid-column: 1; grid-row: 1; }
+  .about-photos .ph-picnic{ grid-column: 1; grid-row: 2; }
+  .about-photos .ph-matcha{ grid-column: 1; grid-row: 3; }
+  .about-photos .ph-studio{ grid-column: 2; grid-row: 1 / span 3; }
+  @media (max-width: 520px){
+    .about-photos{ grid-template-columns: 1fr 1fr; margin-top: 48px; }
+    .about-photos .ph-studio, .about-photos .ph-sunset, .about-photos .ph-picnic, .about-photos .ph-matcha{ grid-column: auto; grid-row: auto; }
+  }
+  .portrait img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+
+  .about-label{
+    font-family: 'Work Sans', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 400;
+    color: var(--rust);
+    margin-bottom: 20px;
+  }
+  .about-title{
+    font-size: 40px;
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    margin-bottom: 28px;
+  }
+  .about-title em{
+    font: italic 400 34px/1 'Instrument Serif', serif;
+    letter-spacing: -0.01em;
+    color: var(--rust);
+  }
+  .about-bio{
+    max-width: 460px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #5a5a56;
+    text-wrap: pretty;
+  }
+  .about-bio + .about-bio{ margin-top: 16px; }
+  .about-hi{ font-weight: 600; color: #121212; }
+
+  .about-facts{
+    margin-top: 44px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 40px;
+  }
+  .fact{
+    border-top: 1px solid rgba(18,18,18,0.15);
+    padding-top: 14px;
+  }
+  .fact h2{
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 400;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+  }
+  .fact p, .fact li{
+    font-size: 14px;
+    line-height: 1.55;
+    list-style: none;
+  }
+  .fact .todo{ color: #aaa; }
+  .fact p + p{ margin-top: 6px; }
+  .fact a{
+    color: var(--rust);
+    border-bottom: 1px solid currentColor;
+  }
+
+  @media (max-width: 860px){
+    main{ padding-top: 130px; }
+    .about-layout{ grid-template-columns: 1fr; gap: 40px; }
+    .portrait{ max-width: 320px; }
+    .about-title{ font-size: 32px; }
+    .about-title em{ font-size: 28px; }
+  }
+  @media (max-width: 520px){
+    .about-facts{ grid-template-columns: 1fr; }
+  }
+
+  /* ---------- CURSOR DOT ---------- */
+  .cursor-dot{
+    position: fixed;
+    top: 0; left: 0;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--rust);
+    pointer-events: none;
+    z-index: 60;
+    transform: translate(-50%,-50%);
+    opacity: 0;
+    transition: opacity 300ms ease, width 220ms ease, height 220ms ease;
+    will-change: transform;
+  }
+  .cursor-dot.visible{ opacity: 1; }
+  .cursor-dot.grow{ width: 20px; height: 20px; }
+  @media (hover: hover) and (pointer: fine){
+    body{ cursor: none; }
+    a, button{ cursor: none; }
+  }
+  @media (hover: none), (pointer: coarse){
+    .cursor-dot{ display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-dot" id="cursorDot"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html#works">Work</a>
+    <a class="brand" href="index.html" aria-label="Home">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"></circle>
+        <text x="14" y="28" font-family="'Playfair Display', serif" font-style="italic" font-weight="600" font-size="21" fill="currentColor" text-anchor="middle">T</text>
+        <text x="27" y="28" font-family="'Playfair Display', serif" font-style="italic" font-weight="600" font-size="21" fill="currentColor" text-anchor="middle">Y</text>
+      </svg>
+    </a>
+    <a class="current" href="about.html" aria-current="page">About</a>
+  </div>
+</nav>
+
+<main>
+  <div class="about-layout">
+    <div class="portrait"><img src="About%20me/about-2.jpg" alt="Tiffany in front of the Louvre in Paris" style="object-position: 52% center;"></div>
+
+    <div>
+      <h1 class="about-label">About</h1>
+      <p class="about-bio">
+        <strong class="about-hi">Hi!</strong>
+      </p>
+      <p class="about-bio">
+        I'm a multidisciplinary designer with a growing interest in communication and brand design. I'm interested in translating stories into design and making ideas,
+        information, and experiences more accessible and engaging to the general public, while exploring
+        creative approaches to visual communication.
+      </p>
+      <p class="about-bio">
+        In my free time I enjoy being a food critic, cooking, and taking pictures with my camera.
+      </p>
+
+      <div class="about-facts">
+        <div class="fact">
+          <p><a href="mailto:tyang2@andrew.cmu.edu">Email</a></p>
+          <p><a href="https://www.linkedin.com/in/tiffany-yang-245b60323" target="_blank" rel="noopener">LinkedIn</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-photos">
+    <img class="ph-sunset" src="About%20me/about-5.jpg" alt="Pine trees against an orange sunset sky" loading="lazy">
+    <img class="ph-picnic" src="About%20me/about-3.jpg" alt="Tiffany at a picnic holding two boxes of sushi" loading="lazy">
+    <img class="ph-matcha" src="About%20me/about-4.jpg" alt="Two layered green matcha drinks topped with cream" loading="lazy">
+    <img class="ph-studio" src="About%20me/about-6.jpg" alt="Tiffany presenting her library project at a studio review" loading="lazy">
+  </div>
+</main>
+
+<script>
+(function(){
+  /* ---------------- CURSOR DOT (same as the other pages) ---------------- */
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canHover = window.matchMedia('(hover: hover)').matches;
+  var cursorDot = document.getElementById('cursorDot');
+  if(canHover){
+    var dotX = window.innerWidth / 2, dotY = window.innerHeight / 2;
+    var targetX = dotX, targetY = dotY;
+    var dotShown = false;
+
+    document.addEventListener('mousemove', function(e){
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if(!dotShown){
+        dotShown = true;
+        cursorDot.classList.add('visible');
+      }
+    });
+    document.addEventListener('mouseleave', function(){
+      cursorDot.classList.remove('visible');
+      dotShown = false;
+    });
+    document.addEventListener('mouseover', function(e){
+      if(e.target.closest('a, button')){ cursorDot.classList.add('grow'); }
+    });
+    document.addEventListener('mouseout', function(e){
+      if(e.target.closest('a, button')){ cursorDot.classList.remove('grow'); }
+    });
+
+    (function raf(){
+      var ease = reduceMotion ? 1 : 0.22;
+      dotX += (targetX - dotX) * ease;
+      dotY += (targetY - dotY) * ease;
+      cursorDot.style.transform = 'translate(' + dotX + 'px,' + dotY + 'px) translate(-50%,-50%)';
+      requestAnimationFrame(raf);
+    })();
+  }
+})();
+</script>
+
+</body>
+</html>
