@@ -512,11 +512,17 @@
           { src: 'Architecture/Hybrid/Hill%20Render.jpg', alt: 'Hill District render', style: 'flex-basis: 600px; max-width: 620px; aspect-ratio: 16/9; object-fit: cover;' }
         ]
       ] },
-    { title: 'Library',   tag: 'Architecture',      seed: 'marrow-tiffany-4',   category: 'architecture', slug: 'marrow', img: 'Architecture/Library/render-7.jpg', imgPosition: 'center 25%',
+    { title: 'Interlude', tag: 'Architecture',      seed: 'marrow-tiffany-4',   category: 'architecture', slug: 'marrow', img: 'Architecture/Library/render-7.jpg', imgPosition: 'center 25%',
       meta: 'Spring 2026<br>Studio Faculty: Jongwan Kwon, Joel McCullough',
       description: 'This project is located in Boston, a fast-paced city, in the South Bay neighborhood, home mostly to young working professionals. The library is designed as a place to <span class="emph">slow down</span>. It acts as a <span class="emph">buffer from the city’s pace and stress</span>, giving people room to step away and take time for themselves. At its core is a special program: a <span class="emph">meditation room on every floor</span>, each offering a different level of <span class="emph">sound and privacy</span>.',
       extraImages: [
-        { src: 'Architecture/Library/First%20Floor-01.png', alt: 'First Floor Plan', style: 'max-width: 1300px;' },
+        /* Site context first: the two South End maps cut from the site 2 board, side by side.
+           Flex-grow follows each map's width/height ratio so both end at the same height. */
+        { row: [
+          { src: 'Architecture/Library/site-income-map.jpg', alt: 'Income and Population Map of the South End, Boston', style: 'flex: 1.506 1 0; min-width: 0; max-width: none;' },
+          { src: 'Architecture/Library/site-community-map.jpg', alt: 'Community Gathering map of community centers and events around the site', style: 'flex: 1.544 1 0; min-width: 0; max-width: none;' }
+        ], style: 'max-width: 1300px; flex-wrap: nowrap; align-items: flex-start;' },
+        { src: 'Architecture/Library/First%20Floor-01.png', alt: 'First Floor Plan', style: 'max-width: 1300px; margin-top: 40px;' },
         { src: 'Architecture/Library/Second%20%26%20third%20floor%20Plan.png', alt: 'Second & Third Floor Plan', style: 'max-width: 1000px; margin-top: 40px;' },
         [
           { grid: [
