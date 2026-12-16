@@ -84,6 +84,8 @@
     border-radius: 999px;
     transition: color 300ms ease, background 300ms ease;
   }
+  /* The Work tab uses the same font as the home intro */
+  .nav a.nav-work{ font-family: 'Schibsted Grotesk', Helvetica, Arial, sans-serif; }
   .nav a:hover{ background: var(--rust); color: #fff; }
   /* Turns orange while the Work section is on screen */
   .nav a.works.current{ color: var(--rust); }
@@ -371,7 +373,7 @@
     color: var(--ink);
   }
   .work-meta h3{
-    font-family: 'Work Sans', sans-serif;
+    font-family: 'Schibsted Grotesk', Helvetica, Arial, sans-serif;
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -466,7 +468,7 @@
 
 <nav class="nav">
   <div class="nav-inner">
-    <a class="works" href="#works">Work</a>
+    <a class="works nav-work" href="#works">Work</a>
     <div class="brand">
       <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
         <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"></circle>
