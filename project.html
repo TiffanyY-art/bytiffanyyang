@@ -376,6 +376,14 @@
   @media (hover: none), (pointer: coarse){
     .cursor-dot{ display: none; }
   }
+
+  /* Wider outer margins on laptops and up. The gallery is zoomed by the same ratio (1068/1268), so every image
+     row keeps its layout and only gets smaller; the text inside it is zoomed back to normal size. */
+  @media (min-width: 1000px){
+    main{ max-width: min(1100px, 90vw); }
+    .project-gallery{ zoom: 0.842; }
+    .gallery-text, .gallery-label{ zoom: 1.188; }
+  }
 </style>
 </head>
 <body>
@@ -545,6 +553,26 @@
             ], style: 'flex: 380 1 0; min-width: 0;' }
         ], style: 'margin-top: 40px; align-items: flex-start;' },
         { src: 'Architecture/Library/model-photo.jpg', alt: 'Library physical model', style: 'max-width: 1000px; margin-top: 40px;' }
+      ] },
+    { title: 'Ember Wellness and Community Center', tag: 'Architecture', seed: 'ember-tiffany-8', category: 'architecture', slug: 'ember', img: 'Architecture/Ember/exterior.webp',
+      meta: 'Fall 2026<br>Studio Faculty: Gerard Damiani, Ruben Alcolea<br>Project Partners: Youstina Riad, Avni Khetan',
+      description: 'Most people only pass through Uptown; Ember gives them a reason to stop. Sitting at Fifth Ave and Dinwiddie in Pittsburgh, the center reads as a <span class="emph">glowing ember</span>: a <span class="emph">red ceramic skin</span>, deepest at its core and softening toward the edges, wraps <span class="emph">one continuous open hall</span>. Support spaces sit in freestanding boxes within it, leaving the gym, yoga studio, and smoothie bar open beneath a <span class="emph">faceted translucent roof</span> that fills the hall with daylight and, after dark, turns the building into a lantern on the corner. Out back, a yoga pavilion, spray park, and playground terrace down the hillside.',
+      extraImages: [
+        { src: 'Architecture/Ember/massing.jpg', alt: 'Massing diagrams: grid, extrude, stepdown, stepback and site relation', style: 'max-width: 940px; border-radius: 0;' },
+        /* Three collages, same height; flex-grow follows each crop's width */
+        { row: [
+          { src: 'Architecture/Ember/collage-landscape.jpg', alt: 'Collage of the terraced landscape with seating, playground and planting', style: 'flex: 758 1 0; min-width: 0; max-width: none; border-radius: 0;' },
+          { src: 'Architecture/Ember/collage-interior.jpg', alt: 'Collage of the open hall with a shared table opening onto the hillside', style: 'flex: 670 1 0; min-width: 0; max-width: none; border-radius: 0;' },
+          { src: 'Architecture/Ember/collage-pavilion.jpg', alt: 'Collage of the pavilion and path leading to the building', style: 'flex: 652 1 0; min-width: 0; max-width: none; border-radius: 0;' }
+        ], style: 'margin-top: 60px; flex-wrap: nowrap; align-items: flex-start;' },
+        { src: 'Architecture/Ember/structure.png', alt: 'Roof plan on site showing the roof structure and column grid', style: 'max-width: 1300px; margin-top: 60px; border-radius: 0;' },
+        { src: 'Architecture/Ember/first-floor-plan.png', alt: 'First floor plan', style: 'max-width: 1300px; margin-top: 60px; border-radius: 0;' },
+        { src: 'Architecture/Ember/basement-plan.png', alt: 'Basement plan with the parking garage and HVAC space', style: 'max-width: 1300px; margin-top: 60px; border-radius: 0;' },
+        { src: 'Architecture/Ember/hvac-plan.png', alt: 'HVAC plan of the basement with color-coded ducts and equipment', style: 'max-width: 1300px; margin-top: 60px; border-radius: 0;' },
+        { src: 'Architecture/Ember/ibc-plan.png', alt: 'IBC code review and life safety plan with occupancy groups, occupant loads and exit paths', style: 'max-width: 1300px; margin-top: 60px; border-radius: 0;' },
+        { src: 'Architecture/Ember/front-elevation.png', alt: 'Front elevation with the porcelain tile facade, main entrance and ramp', style: 'max-width: 1300px; margin-top: 60px; border-radius: 0;' },
+        { src: 'Architecture/Ember/back-elevation.png', alt: 'Back elevation with the porcelain tile facade, cantilevered roof and back entrance', style: 'max-width: 1300px; margin-top: 60px; border-radius: 0;' },
+        { src: 'Architecture/Ember/interior.jpg', alt: 'Interior render of the open hall', style: 'max-width: 1300px; margin-top: 60px; border-radius: 0;' }
       ] },
     { title: 'Oscar',    tag: 'Design',     seed: 'halcyon-tiffany-5',  category: 'design',       slug: 'oscar', img: 'Oscar/main-grass.jpg',
       meta: 'Spring 2025',
