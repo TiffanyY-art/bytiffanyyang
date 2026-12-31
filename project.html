@@ -133,11 +133,11 @@
   }
 
   .project-frame{
-    width: 100%;
+    /* Edge to edge: breaks out of the page margins to the full screen width */
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
     aspect-ratio: 2/1;
-    /* Capped so the description below shows on the first screen */
-    max-height: 58vh;
-    border-radius: 16px;
+    max-height: 70vh;
     overflow: hidden;
     background: var(--navy);
   }
