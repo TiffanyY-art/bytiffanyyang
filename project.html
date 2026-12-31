@@ -12,7 +12,7 @@
     --cream: #FFFFFF;
     --navy: #000000;
     --navy-deep: #000000;
-    --rust: #C15A2C;
+    --rust: #E02D1B;
     --ink: #2B2A28;
     --ink-muted: rgba(43,42,40,0.55);
     --paper-on-navy: #EDE6D6;
@@ -100,27 +100,6 @@
     padding: 110px 16px 60px;
     max-width: 1300px;
     margin: 0 auto;
-  }
-  /* Sits in the top bar, lined up with the left edge of the page content */
-  .back-link{
-    position: absolute;
-    left: max(16px, calc((100% - 1300px) / 2 + 16px));
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 0.78rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
-    transition: color 300ms ease;
-  }
-  .back-link:hover{ color: var(--rust); }
-  @media (min-width: 1000px){
-    .back-link{ left: calc((100% - min(1100px, 90vw)) / 2 + 16px); }
-  }
-  @media (max-width: 760px){
-    /* Only the arrow fits beside the tabs on phones */
-    .back-link span{ display: none; }
-    .back-link{ font-size: 1.1rem; padding: 8px 8px 8px 0; }
   }
   .project-head{
     margin-bottom: 24px;
@@ -400,7 +379,6 @@
 <div class="cursor-dot" id="cursorDot"></div>
 
 <nav class="nav">
-  <a class="back-link" href="index.html#works" aria-label="Back to all work">&larr; <span>Back to all work</span></a>
   <div class="nav-inner">
     <a class="nav-work" href="index.html#works">Work</a>
     <div class="brand">

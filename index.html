@@ -13,7 +13,7 @@
     --cream-soft: #EFE7D6;
     --navy: #000000;
     --navy-deep: #000000;
-    --rust: #C15A2C;
+    --rust: #E02D1B;
     --ink: #2B2A28;
     --ink-muted: rgba(43,42,40,0.55);
     --paper-on-navy: #EDE6D6;
@@ -265,7 +265,7 @@
     font-size: 0.85rem;
     letter-spacing: 0.04em;
     text-transform: none;
-    color: var(--rust);
+    color: var(--ink);
     transition: color 300ms ease;
   }
   .filter-btn::after{
@@ -278,9 +278,9 @@
     transform-origin: left;
     transition: transform 300ms cubic-bezier(.22,.61,.36,1);
   }
-  .filter-btn:hover{ color: var(--rust); }
-  .filter-btn.active{ color: var(--rust); }
-  .filter-btn.active::after{ transform: scaleX(1); }
+  /* Same as the top tabs: black, turning red with a sliding underline on hover or when picked */
+  .filter-btn:hover, .filter-btn.active{ color: var(--rust); }
+  .filter-btn:hover::after, .filter-btn.active::after{ transform: scaleX(1); }
 
   .grid{
     display: grid;
@@ -589,7 +589,7 @@
   var dgDpr = Math.min(window.devicePixelRatio || 1, 2);
   var GRID_GAP = 26;
   var GRID_INFLUENCE = 150;
-  var rustAccent = [193, 90, 44];
+  var rustAccent = [224, 45, 27];
   var heroEl = document.getElementById('hero');
   var gridMouseX = -9999, gridMouseY = -9999;
   var dotGridPoints = [];
@@ -775,7 +775,7 @@
     var footerEl = document.getElementById('contact');
     var starColors = ['#FFFFFF', '#FFD166', '#FF8C61', '#4CC9F0', '#E0672E'];
     var nebulaConfigs = [
-      { baseX: 0.5, baseY: 0.5, color: '#C15A2C', dotCount: 160, spread: 0.3, ampXFrac: 0.42, ampYFrac: 0.4, speedX: 0.31, speedY: 0.21, phase: 0 },
+      { baseX: 0.5, baseY: 0.5, color: '#E02D1B', dotCount: 160, spread: 0.3, ampXFrac: 0.42, ampYFrac: 0.4, speedX: 0.31, speedY: 0.21, phase: 0 },
       { baseX: 0.5, baseY: 0.5, color: '#E8C9A0', dotCount: 140, spread: 0.26, ampXFrac: 0.4, ampYFrac: 0.38, speedX: 0.23, speedY: 0.34, phase: 2.4 },
       { baseX: 0.5, baseY: 0.5, color: '#16204A', dotCount: 120, spread: 0.24, ampXFrac: 0.38, ampYFrac: 0.42, speedX: 0.27, speedY: 0.18, phase: 4.6 }
     ];
