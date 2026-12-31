@@ -176,42 +176,7 @@
     color: #5a5a56;
     text-wrap: pretty;
   }
-  .flower-tag{
-    position: absolute;
-    z-index: 1;
-    left: var(--x);
-    top: var(--y);
-    font-family: 'Schibsted Grotesk', Helvetica, Arial, sans-serif;
-    font-weight: 500;
-    font-size: 12px;
-    line-height: 1;
-    letter-spacing: 0.01em;
-    white-space: nowrap;
-    color: var(--c);
-    /* Soft white pill keeps the names readable over the dots */
-    padding: 4px 8px;
-    border-radius: 999px;
-    background: rgba(255,255,255,0.85);
-    animation: flowerTagFloat var(--t) ease-in-out var(--d) infinite alternate;
-  }
-  /* Grows on hover; uses `scale` (not transform) so it doesn't fight the float animation */
-  .flower-tag{
-    transition: scale 500ms cubic-bezier(.22,.61,.36,1);
-  }
-  .flower-tag:hover{
-    scale: 1.2;
-    z-index: 2;
-  }
-  @keyframes flowerTagFloat{
-    from{ transform: translate(0, 0); }
-    to{ transform: translate(6px, -12px); }
-  }
-  @media (prefers-reduced-motion: reduce){
-    .flower-tag{ animation: none; }
-  }
   @media (max-width: 900px){
-    .flower-tag{ font-size: 11px; }
-    .flower-tag[href$="slug=ember"]{ --x: 2% !important; } /* long name: keep it on screen */
     .hero{ height: auto; min-height: 100svh; padding-bottom: 80px; }
     .hero-layout{ grid-template-columns: 1fr; gap: 24px; padding-left: 0; }
     .hero-flower{ position: relative !important; right: auto; width: 100%; max-width: 1180px; height: 440px; margin-top: 24px; }
@@ -480,17 +445,7 @@
       </p>
     </div>
   </div>
-  <dot-flower class="hero-flower" src="Home/gladiolus.png">
-    <!-- Project names drifting over the flower; each links to its project page -->
-    <a class="flower-tag" href="project.html?slug=middle-school" style="--x:6%;  --y:13%; --c:#C15A2C; --t:6.5s; --d:-1s;">Environmental Middle School</a>
-    <a class="flower-tag" href="project.html?slug=oscar"         style="--x:80%; --y:22%; --c:#B07D12; --t:5.5s; --d:-3s;">Oscar</a>
-    <a class="flower-tag" href="project.html?slug=aster"         style="--x:68%; --y:34%; --c:#58843A; --t:7s;   --d:-2s;">Material Bank</a>
-    <a class="flower-tag" href="project.html?slug=solstice"      style="--x:3%;  --y:47%; --c:#8A3A5C; --t:6s;   --d:-4s;">Urban Connection</a>
-    <a class="flower-tag" href="project.html?slug=marrow"        style="--x:76%; --y:57%; --c:#3B5BA9; --t:5s;   --d:-1.5s;">Interlude</a>
-    <a class="flower-tag" href="project.html?slug=ember"         style="--x:-13%; --y:80%; --c:#A8481F; --t:6.2s; --d:-0.5s;">Ember Wellness and Community Center</a>
-    <a class="flower-tag" href="project.html?slug=nocturne"      style="--x:1%;  --y:66%; --c:#121212; --t:6.8s; --d:-2.5s;">Typeface</a>
-    <a class="flower-tag" href="project.html?slug=meridian"      style="--x:58%; --y:84%; --c:#9E1420; --t:5.8s; --d:-3.5s;">Kitchen Melody</a>
-  </dot-flower>
+  <dot-flower class="hero-flower" src="Home/gladiolus.png"></dot-flower>
 </section>
 
 <section class="works-section" id="works">
