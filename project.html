@@ -88,6 +88,7 @@
   /* The Work tab uses the same font as the home intro */
   .nav-inner a.nav-work:not(.brand){ font-family: 'Schibsted Grotesk', Helvetica, Arial, sans-serif; }
   .brand{
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -95,6 +96,18 @@
     transition: color 300ms ease;
   }
   .brand svg{ width: 28px; height: 28px; overflow: visible; }
+  /* Same sliding underline as the tabs, set just below the circle */
+  .brand::after{
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: -4px;
+    height: 1px;
+    background: var(--rust);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms cubic-bezier(.22,.61,.36,1);
+  }
+  .brand:hover::after{ transform: scaleX(1); }
   main{
     position: relative;
     padding: 110px 16px 60px;
@@ -381,13 +394,13 @@
 <nav class="nav">
   <div class="nav-inner">
     <a class="nav-work" href="index.html#works">Work</a>
-    <div class="brand">
+    <a class="brand" href="index.html" aria-label="Home">
       <svg viewBox="0 0 40 40" aria-hidden="true">
         <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"></circle>
         <text x="14" y="28" font-family="'Playfair Display', serif" font-style="italic" font-weight="600" font-size="21" fill="currentColor" text-anchor="middle">T</text>
         <text x="27" y="28" font-family="'Playfair Display', serif" font-style="italic" font-weight="600" font-size="21" fill="currentColor" text-anchor="middle">Y</text>
       </svg>
-    </div>
+    </a>
     <a href="about.html">About</a>
   </div>
 </nav>

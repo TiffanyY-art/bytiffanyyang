@@ -66,6 +66,7 @@
   /* The Work tab uses the same font as the home intro */
   .nav-inner a.nav-work:not(.brand){ font-family: 'Schibsted Grotesk', Helvetica, Arial, sans-serif; }
   .brand{
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -73,6 +74,19 @@
     transition: color 300ms ease;
   }
   .brand svg{ width: 28px; height: 28px; overflow: visible; }
+  /* Same sliding underline as the tabs, set just below the circle */
+  .brand::after{
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: -4px;
+    height: 1px;
+    background: var(--rust);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms cubic-bezier(.22,.61,.36,1);
+  }
+  .brand:hover{ color: var(--rust); }
+  .brand:hover::after{ transform: scaleX(1); }
   /* ---------- DOTTED GRID (same as the home page) ---------- */
   .dot-grid-canvas{
     position: absolute;
