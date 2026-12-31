@@ -47,72 +47,81 @@
     .reveal{ opacity: 1; transform: none; transition: none; }
   }
 
+  /* ---------- NAV: flat white bar with a thin line, tabs styled like the All / Architecture / Design filter ---------- */
   .nav{
     position: fixed;
     top: 0; left: 0; right: 0;
     z-index: 50;
+    height: 64px;
     display: flex;
+    align-items: center;
     justify-content: center;
-    padding: 34px 40px 0;
-    pointer-events: none;
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--ink-muted);
   }
   .nav-inner{
-    pointer-events: auto;
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 4px;
-    background: rgba(255,255,255,0.9);
-    border-radius: 999px;
-    padding: 6px;
-    box-shadow: 0 4px 14px rgba(11,16,36,0.3);
+    gap: 36px;
   }
-  .nav a{
-    color: var(--ink);
-    padding: 9px 22px;
-    border-radius: 999px;
+  .nav-inner a:not(.brand){
+    position: relative;
+    padding: 10px 0;
+    font-family: 'Work Sans', sans-serif;
     font-size: 0.85rem;
     letter-spacing: 0.04em;
-    transition: color 300ms ease, background 300ms ease;
+    color: var(--ink);
+    transition: color 300ms ease;
   }
+  .nav-inner a:not(.brand)::after{
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 5px;
+    height: 1px;
+    background: var(--rust);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms cubic-bezier(.22,.61,.36,1);
+  }
+  .nav-inner a:not(.brand):hover, .nav-inner a.current{ color: var(--rust); }
+  .nav-inner a:not(.brand):hover::after, .nav-inner a.current::after{ transform: scaleX(1); }
   /* The Work tab uses the same font as the home intro */
-  .nav a.nav-work{ font-family: 'Schibsted Grotesk', Helvetica, Arial, sans-serif; }
-  .nav a:hover{ background: var(--rust); color: #fff; }
+  .nav-inner a.nav-work:not(.brand){ font-family: 'Schibsted Grotesk', Helvetica, Arial, sans-serif; }
   .brand{
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0 10px;
     color: var(--rust);
+    transition: color 300ms ease;
   }
-  .brand svg{ width: 28px; height: 28px; }
-
+  .brand svg{ width: 28px; height: 28px; overflow: visible; }
   main{
     position: relative;
     padding: 110px 16px 60px;
     max-width: 1300px;
     margin: 0 auto;
   }
+  /* Sits in the top bar, lined up with the left edge of the page content */
   .back-link{
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+    position: absolute;
+    left: max(16px, calc((100% - 1300px) / 2 + 16px));
+    top: 50%;
+    transform: translateY(-50%);
     font-size: 0.78rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--ink-muted);
     transition: color 300ms ease;
-    /* Sits on the same line as the Works / Contact nav pill (pill spans 34–80px, centre 57px) */
-    position: absolute;
-    top: 57px;
-    left: 16px;
-    transform: translateY(-50%);
   }
-  .back-link:hover{ color: var(--navy); }
+  .back-link:hover{ color: var(--rust); }
+  @media (min-width: 1000px){
+    .back-link{ left: calc((100% - min(1100px, 90vw)) / 2 + 16px); }
+  }
   @media (max-width: 760px){
-    /* Not enough room beside the nav pill on phones, so it drops back into the page */
-    .back-link{ position: static; transform: none; margin-bottom: 24px; }
+    /* Only the arrow fits beside the tabs on phones */
+    .back-link span{ display: none; }
+    .back-link{ font-size: 1.1rem; padding: 8px 8px 8px 0; }
   }
-
   .project-head{
     margin-bottom: 24px;
   }
@@ -391,6 +400,7 @@
 <div class="cursor-dot" id="cursorDot"></div>
 
 <nav class="nav">
+  <a class="back-link" href="index.html#works" aria-label="Back to all work">&larr; <span>Back to all work</span></a>
   <div class="nav-inner">
     <a class="nav-work" href="index.html#works">Work</a>
     <div class="brand">
@@ -405,8 +415,6 @@
 </nav>
 
 <main>
-  <a class="back-link" href="index.html#works">&larr; Back to all work</a>
-
   <div class="project-head reveal">
     <span class="project-tag" id="projectTag">Category</span>
     <h1 class="project-title" id="projectTitle">Project</h1>
